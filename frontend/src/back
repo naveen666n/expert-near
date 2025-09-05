@@ -1,0 +1,63 @@
+      <div className="position-relative overflow-hidden">
+        {/* Premium Header */}
+        <header className="position-relative py-3" style={{zIndex: 100}}>
+          <div className="container-fluid px-4">
+            <nav className="glass-card-premium d-flex justify-content-between align-items-center px-4 py-3">
+              <div className="d-flex align-items-center">
+                <div className="bg-gradient-primary-premium rounded-4 d-flex align-items-center justify-content-center shadow-premium hover-glow" style={{width: '56px', height: '56px'}}>
+                  <span className="text-white fw-bold fs-4">EN</span>
+                </div>
+                <div className="ms-4">
+                  <h1 className="heading-premium text-dark mb-0 fs-3">Expert Near</h1>
+                  <p className="small text-muted mb-0">Elite Local Professionals</p>
+                </div>
+              </div>
+              <div className="d-none d-md-flex align-items-center gap-4">
+                <a href="#services" className="text-decoration-none fw-medium hover-premium px-3 py-2 rounded-3 text-muted">Services</a>
+                <a href="#how-it-works" className="text-decoration-none fw-medium hover-premium px-3 py-2 rounded-3 text-muted">How it Works</a>
+                <a href="#about" className="text-decoration-none fw-medium hover-premium px-3 py-2 rounded-3 text-muted">About</a>
+                <div className="btn-premium bg-gradient-primary-premium text-white px-4 py-2 rounded-3 hover-gradient">
+                  Get Started
+                </div>
+              </div>
+            </nav>
+          </div>
+        </header>
+
+        {/* Premium Hero Content */}
+        <div className="position-relative py-5" style={{zIndex: 50, marginTop: '2rem'}}>
+          <div className="container text-center">
+            <div className="row justify-content-center">
+              <div className="col-lg-10">
+                <div className="stagger-animation stagger-1">
+                  <div className="bg-gradient-primary-premium text-white px-4 py-2 rounded-pill mb-4 shadow-soft d-inline-block">
+                    🚀 AI-Powered Platform • Trusted by 50K+ Users
+                  </div>
+                </div>
+                <h1 className="display-premium text-dark mb-4 lh-1 stagger-animation stagger-2" style={{fontSize: 'clamp(3rem, 8vw, 7rem)'}}>
+                  The Future of
+                  <br />
+                  <span className="text-gradient-premium">Local Services</span>
+                </h1>
+                <p className="lead mb-5 mx-auto stagger-animation stagger-3" style={{maxWidth: '700px', fontSize: '1.4rem', fontWeight: '400', color: 'var(--neutral-600)'}}>
+                  Revolutionary platform connecting premium local experts with discerning clients.
+                  <br className="d-none d-md-block" />
+                  <strong>Experience excellence, delivered.</strong>
+                </p>
+                
+
+                {/* Trust Indicators */}
+                <div className="stagger-animation stagger-5">
+                  <p className="small text-muted mb-3">Trusted by industry leaders</p>
+                  <div className="d-flex justify-content-center align-items-center gap-4" style={{opacity: '0.5'}}>
+                    <div className="fw-semibold" style={{fontSize: '1.1rem'}}>TechCrunch</div>
+                    <div className="fw-semibold" style={{fontSize: '1.1rem'}}>Forbes</div>
+                    <div className="fw-semibold" style={{fontSize: '1.1rem'}}>Y Combinator</div>
+                    <div className="fw-semibold" style={{fontSize: '1.1rem'}}>AngelList</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
