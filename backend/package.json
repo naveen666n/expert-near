@@ -4,7 +4,7 @@
   "description": "Premium backend for Expert Near platform - investor-grade architecture",
   "main": "dist/server.js",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only --no-notify -r tsconfig-paths/register src/server.ts",
+    "dev": "ts-node-dev --respawn --transpile-only --no-notify -r tsconfig-paths/register server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
     "start:prod": "pm2 start ecosystem.config.js",

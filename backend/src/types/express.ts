@@ -4,7 +4,7 @@
  */
 
 import { Request } from 'express';
-import { User, UserRole } from '@/models/User';
+import { User, UserRole } from '../models/User';
 
 export interface AuthenticatedRequest extends Request {
   user?: User;

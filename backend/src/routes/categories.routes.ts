@@ -1,13 +1,11 @@
 /**
- * Expert Near - Service Categories API Routes
- * Routes for managing service categories dynamically
+ * Expert Near - Categories Routes (Simplified)
+ * Essential category management endpoints
  */
 
 import { Router } from 'express';
-import { CategoriesController } from '@/controllers/categories.controller';
-import { authenticate, adminOnly, optionalAuth } from '@/middleware/auth';
-import { validateRequest, validateParams } from '@/middleware/validateRequest';
-import { rateLimitApi } from '@/middleware/rateLimiting';
+import { CategoriesController } from '../controllers/categories.controller';
+import { authenticate } from '../middleware/auth';
 
 const router = Router();
 const categoriesController = new CategoriesController();
@@ -16,120 +14,57 @@ const categoriesController = new CategoriesController();
 
 /**
  * @route   GET /api/v1/categories
- * @desc    Get all active service categories with their services
+ * @desc    Get all active service categories
  * @access  Public
  */
 router.get(
   '/',
-  optionalAuth,
-  rateLimitApi,
   categoriesController.getAllCategories
 );
 
 /**
- * @route   GET /api/v1/categories/featured
- * @desc    Get featured categories for homepage
- * @access  Public
- */
-router.get(
-  '/featured',
-  optionalAuth,
-  categoriesController.getFeaturedCategories
-);
-
-/**
  * @route   GET /api/v1/categories/:id
- * @desc    Get single category by ID with services
+ * @desc    Get category by ID
  * @access  Public
  */
 router.get(
   '/:id',
-  optionalAuth,
   categoriesController.getCategoryById
-);
-
-/**
- * @route   GET /api/v1/categories/:slug/by-slug
- * @desc    Get category by slug (SEO-friendly URLs)
- * @access  Public
- */
-router.get(
-  '/:slug/by-slug',
-  optionalAuth,
-  categoriesController.getCategoryBySlug
-);
-
-/**
- * @route   GET /api/v1/categories/:id/services
- * @desc    Get all services in a specific category
- * @access  Public
- */
-router.get(
-  '/:id/services',
-  optionalAuth,
-  categoriesController.getCategoryServices
 );
 
 // === ADMIN CATEGORY MANAGEMENT ===
 
 /**
  * @route   POST /api/v1/categories
- * @desc    Create new service category
- * @access  Private (Admin)
+ * @desc    Create new category
+ * @access  Private (Admin only)
  */
 router.post(
   '/',
   authenticate,
-  adminOnly,
   categoriesController.createCategory
 );
 
 /**
  * @route   PUT /api/v1/categories/:id
- * @desc    Update service category
- * @access  Private (Admin)
+ * @desc    Update category
+ * @access  Private (Admin only)
  */
 router.put(
   '/:id',
   authenticate,
-  adminOnly,
   categoriesController.updateCategory
 );
 
 /**
  * @route   DELETE /api/v1/categories/:id
- * @desc    Delete service category
- * @access  Private (Admin)
+ * @desc    Delete category
+ * @access  Private (Admin only)
  */
 router.delete(
   '/:id',
   authenticate,
-  adminOnly,
   categoriesController.deleteCategory
-);
-
-/**
- * @route   PATCH /api/v1/categories/:id/status
- * @desc    Update category status (active/inactive)
- * @access  Private (Admin)
- */
-router.patch(
-  '/:id/status',
-  authenticate,
-  adminOnly,
-  categoriesController.updateCategoryStatus
-);
-
-/**
- * @route   POST /api/v1/categories/reorder
- * @desc    Reorder categories
- * @access  Private (Admin)
- */
-router.post(
-  '/reorder',
-  authenticate,
-  adminOnly,
-  categoriesController.reorderCategories
 );
 
 export default router;

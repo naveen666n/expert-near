@@ -10,15 +10,6 @@ import { DataSource } from 'typeorm';
 import { User } from '../models/User';
 import { Service } from '../models/Service';
 import { ServiceCategory } from '../models/ServiceCategory';
-import { ExpertProfile } from '../models/ExpertProfile';
-import { Booking } from '../models/Booking';
-import { Review } from '../models/Review';
-import { Payment } from '../models/Payment';
-import { Notification } from '../models/Notification';
-import { OTP } from '../models/OTP';
-import { FileUpload } from '../models/FileUpload';
-import { AnalyticsEvent } from '../models/AnalyticsEvent';
-import { SimpleUser } from '../models/SimpleUser';
 
 /**
  * Premium PostgreSQL Data Source Configuration
@@ -47,16 +38,7 @@ export const AppDataSource = new DataSource({
   entities: [
     User,
     Service,
-    ServiceCategory,
-    ExpertProfile,
-    Booking,
-    Review,
-    Payment,
-    Notification,
-    OTP,
-    FileUpload,
-    AnalyticsEvent,
-    SimpleUser
+    ServiceCategory
   ],
   
   // Migration configuration

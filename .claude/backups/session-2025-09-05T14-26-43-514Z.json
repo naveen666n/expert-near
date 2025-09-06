@@ -1,0 +1,34 @@
+{
+  "sessionId": "90417e0575d96aef",
+  "timestamp": "2025-09-05T14:26:43.514Z",
+  "projectRoot": "/Users/naveennallanti/Desktop/claude-projects/expert-near",
+  "currentTask": "Implementing session persistence",
+  "todoList": [
+    {
+      "content": "Create session manager",
+      "status": "completed",
+      "activeForm": "Creating session manager"
+    },
+    {
+      "content": "Create session hooks",
+      "status": "in_progress",
+      "activeForm": "Creating session hooks"
+    },
+    {
+      "content": "Test the system",
+      "status": "pending",
+      "activeForm": "Testing the system"
+    }
+  ],
+  "conversationContext": [],
+  "modifiedFiles": [
+    "/Users/naveennallanti/Desktop/claude-projects/expert-near/.claude/session-manager.js"
+  ],
+  "lastError": null,
+  "progress": {},
+  "environment": {
+    "nodeVersion": "v20.19.3",
+    "platform": "darwin",
+    "workingDirectory": "/Users/naveennallanti/Desktop/claude-projects/expert-near"
+  }
+}

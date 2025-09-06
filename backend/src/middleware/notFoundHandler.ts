@@ -12,7 +12,7 @@ import { logger } from '@/utils/logger';
 export const notFoundHandler = (
   req: Request,
   res: Response,
-  next: NextFunction
+  _next: NextFunction
 ): void => {
   const error = {
     success: false,

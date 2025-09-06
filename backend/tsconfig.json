@@ -4,7 +4,7 @@
     "module": "commonjs",
     "lib": ["ES2022"],
     "outDir": "./dist",
-    "rootDir": "./src",
+    "rootDir": ".",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
@@ -40,7 +40,8 @@
     }
   },
   "include": [
-    "src/**/*"
+    "src/**/*",
+    "server.ts"
   ],
   "exclude": [
     "node_modules",

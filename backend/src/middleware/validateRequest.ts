@@ -4,8 +4,8 @@
  */
 
 import { Request, Response, NextFunction } from 'express';
-import { Schema, ValidationError } from 'joi';
-import { logger } from '@/utils/logger';
+import { Schema } from 'joi';
+import { logger } from '../utils/logger';
 
 /**
  * Validate request data against Joi schema
@@ -110,7 +110,7 @@ export const customValidate = (validationFn: (req: Request) => { isValid: boolea
 /**
  * Sanitize input to prevent XSS and injection attacks
  */
-export const sanitizeInput = (req: Request, res: Response, next: NextFunction): void => {
+export const sanitizeInput = (req: Request, _res: Response, next: NextFunction): void => {
   try {
     // Recursively sanitize object properties
     const sanitizeObject = (obj: any): any => {

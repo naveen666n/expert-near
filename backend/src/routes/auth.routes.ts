@@ -1,9 +1,8 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
-import { AppDataSource } from '@/database/connection';
-import { User, UserType } from '@/models/User';
-// import { logger } from '@/utils/logger';
+import { AppDataSource } from '../database/connection';
+import { User, UserType } from '../models/User';
+import { generateToken } from '../utils/jwt';
 
 const router = Router();
 
@@ -45,15 +44,15 @@ router.post('/register/customer', async (req, res) => {
     const savedUser = await userRepository.save(user);
     
     // Generate JWT token
-    const token = jwt.sign(
-      { userId: savedUser.id, email: savedUser.email, userType: savedUser.userType },
-      process.env.JWT_SECRET || 'fallback-secret',
-      { expiresIn: '1h' }
-    );
+    const token = generateToken({
+      userId: savedUser.id.toString(),
+      email: savedUser.email,
+      role: savedUser.userType
+    });
     
     console.log(`Customer registered successfully: ${email}`);
     
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       message: 'Customer registered successfully',
       token,
@@ -70,7 +69,7 @@ router.post('/register/customer', async (req, res) => {
     
   } catch (error) {
     console.error('Customer registration error:', error);
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: 'Internal server error'
     });
@@ -122,15 +121,15 @@ router.post('/register/expert', async (req, res) => {
     const savedUser = await userRepository.save(user);
     
     // Generate JWT token
-    const token = jwt.sign(
-      { userId: savedUser.id, email: savedUser.email, userType: savedUser.userType },
-      process.env.JWT_SECRET || 'fallback-secret',
-      { expiresIn: '1h' }
-    );
+    const token = generateToken({
+      userId: savedUser.id.toString(),
+      email: savedUser.email,
+      role: savedUser.userType
+    });
     
     console.log(`Expert registered successfully: ${email}`);
     
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       message: 'Expert registered successfully',
       token,
@@ -149,7 +148,7 @@ router.post('/register/expert', async (req, res) => {
     
   } catch (error) {
     console.error('Expert registration error:', error);
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: 'Internal server error'
     });
@@ -184,15 +183,15 @@ router.post('/login', async (req, res) => {
     }
     
     // Generate JWT token
-    const token = jwt.sign(
-      { userId: user.id, email: user.email, userType: user.userType },
-      process.env.JWT_SECRET || 'fallback-secret',
-      { expiresIn: '1h' }
-    );
+    const token = generateToken({
+      userId: user.id.toString(),
+      email: user.email,
+      role: user.userType
+    });
     
     console.log(`${user.userType} logged in successfully: ${email}`);
     
-    res.json({
+    return res.json({
       success: true,
       message: 'Login successful',
       token,
@@ -209,7 +208,7 @@ router.post('/login', async (req, res) => {
     
   } catch (error) {
     console.error('Login error:', error);
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: 'Internal server error'
     });

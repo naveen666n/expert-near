@@ -12,6 +12,19 @@ export enum UserType {
   ADMIN = 'admin'
 }
 
+export enum UserRole {
+  CUSTOMER = 'customer',
+  EXPERT = 'expert',
+  ADMIN = 'admin'
+}
+
+export enum UserStatus {
+  ACTIVE = 'active',
+  INACTIVE = 'inactive',
+  PENDING = 'pending',
+  SUSPENDED = 'suspended'
+}
+
 @Entity('users')
 export class User {
   @PrimaryGeneratedColumn()
@@ -38,6 +51,16 @@ export class User {
     name: 'user_type'
   })
   userType!: UserType;
+
+  @Column({
+    type: 'enum',
+    enum: UserType,
+    default: UserType.CUSTOMER
+  })
+  role!: UserType;
+
+  @Column({ default: 'active' })
+  status!: string;
 
   @Column({ default: true, name: 'is_verified' })
   isVerified!: boolean;

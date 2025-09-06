@@ -359,13 +359,16 @@ export class ServiceCategory {
   /**
    * Convert to JSON (exclude internal fields)
    */
-  toJSON(): Partial<ServiceCategory> {
-    const { deleted_at, ...publicData } = this;
+  toJSON(): object {
     return {
-      ...publicData,
-      display_price: this.display_price,
-      premium_badge: this.premium_badge,
-      metrics_display: this.metrics_display
+      id: this.id,
+      name: this.name,
+      description: this.description,
+      icon: this.icon,
+      status: this.status,
+      sort_order: this.sort_order,
+      createdAt: this.created_at,
+      updatedAt: this.updated_at
     };
   }
 }

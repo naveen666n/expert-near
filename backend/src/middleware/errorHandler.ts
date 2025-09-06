@@ -102,7 +102,7 @@ export const errorHandler = (
   error: AppError,
   req: Request,
   res: Response,
-  next: NextFunction
+  _next: NextFunction
 ): void => {
   const isProduction = process.env.NODE_ENV === 'production';
   

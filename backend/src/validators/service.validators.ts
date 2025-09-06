@@ -4,7 +4,7 @@
  */
 
 import Joi from 'joi';
-import { ServiceStatus, ServiceType, PricingType, DurationUnit } from '@/models/Service';
+import { ServiceStatus, ServiceType, PricingType, DurationUnit } from '../models/Service';
 
 // === COMMON VALIDATION PATTERNS ===
 
@@ -92,7 +92,7 @@ export const createServiceSchema = Joi.object({
   // Service classification
   service_type: Joi.string()
     .valid(...Object.values(ServiceType))
-    .default(ServiceType.ON_SITE)
+    .default(ServiceType.PREMIUM_HOME)
     .messages({
       'any.only': 'Service type must be on_site, remote, or hybrid'
     }),

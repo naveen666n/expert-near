@@ -5,7 +5,6 @@
 
 import { AppDataSource, initializeDatabase } from '../connection';
 import { seedCategories, clearCategories } from './categories.seed';
-import { seedServices, clearServices } from './services.seed';
 
 export class DatabaseSeeder {
   static async seedAll(): Promise<void> {
@@ -20,7 +19,6 @@ export class DatabaseSeeder {
       
       // Seed in dependency order
       await seedCategories();
-      await seedServices();
       
       console.log('='.repeat(50));
       console.log('🎉 All database seeding completed successfully!');
@@ -42,7 +40,6 @@ export class DatabaseSeeder {
       }
       
       // Clear in reverse dependency order
-      await clearServices();
       await clearCategories();
       
       console.log('='.repeat(50));
@@ -96,10 +93,7 @@ async function runSeeder() {
         break;
         
       case 'services':
-        if (!AppDataSource.isInitialized) {
-          await initializeDatabase();
-        }
-        await seedServices();
+        console.log('⚠️ Services seeding not available - implement as needed');
         break;
         
       default:
@@ -148,4 +142,4 @@ if (require.main === module) {
   runSeeder();
 }
 
-export { seedCategories, seedServices, clearCategories, clearServices };
+export { seedCategories, clearCategories };

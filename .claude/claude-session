@@ -1,0 +1,119 @@
+#!/bin/bash
+
+# Claude Session Command Line Interface
+# Provides easy access to session management commands
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SESSION_MANAGER="$SCRIPT_DIR/session-manager.js"
+SESSION_HOOKS="$SCRIPT_DIR/session-hooks.js"
+
+# Colors
+GREEN='\033[0;32m'
+YELLOW='\033[0;33m'
+BLUE='\033[0;34m'
+RED='\033[0;31m'
+NC='\033[0m'
+
+show_help() {
+    echo -e "${BLUE}Claude Code Session Manager CLI${NC}"
+    echo -e "${BLUE}================================${NC}"
+    echo ""
+    echo "Usage: claude-session <command> [options]"
+    echo ""
+    echo -e "${YELLOW}Session Management:${NC}"
+    echo "  save              Save current session state"
+    echo "  load              Load and display current session"
+    echo "  clear             Clear current session (creates backup)"
+    echo "  summary           Show session summary"
+    echo ""
+    echo -e "${YELLOW}Restore & Resume:${NC}"
+    echo "  resume            Generate resume prompt for Claude"
+    echo "  restore <backup>  Restore from specific backup"
+    echo "  auto-restore      Run auto-restore process"
+    echo ""
+    echo -e "${YELLOW}Backup Management:${NC}"
+    echo "  backups           List available session backups"
+    echo "  cleanup           Remove old backups (keep last 10)"
+    echo ""
+    echo -e "${YELLOW}Utilities:${NC}"
+    echo "  status            Show current session status"
+    echo "  demo              Create demo session for testing"
+    echo "  help              Show this help message"
+    echo ""
+    echo -e "${YELLOW}Examples:${NC}"
+    echo "  claude-session resume"
+    echo "  claude-session restore session-2024-01-15T10-30-00-000Z.json"
+    echo "  claude-session summary"
+    echo ""
+}
+
+case "$1" in
+    "save"|"load"|"clear"|"summary"|"backups")
+        node "$SESSION_MANAGER" "$1" "${@:2}"
+        ;;
+    
+    "resume"|"demo")
+        node "$SESSION_HOOKS" "$1" "${@:2}"
+        ;;
+        
+    "restore")
+        if [[ -z "$2" ]]; then
+            echo -e "${RED}Error: Backup filename required${NC}"
+            echo "Usage: claude-session restore <backup-filename>"
+            echo ""
+            echo "Available backups:"
+            node "$SESSION_MANAGER" backups
+            exit 1
+        fi
+        node "$SESSION_MANAGER" restore "$2"
+        ;;
+        
+    "auto-restore")
+        bash "$SCRIPT_DIR/auto-restore.sh"
+        ;;
+        
+    "status")
+        echo -e "${BLUE}Claude Code Session Status${NC}"
+        echo -e "${BLUE}==========================${NC}"
+        echo ""
+        
+        # Check if session exists
+        if [[ -f "$SCRIPT_DIR/session.json" ]]; then
+            echo -e "${GREEN}📁 Active session found${NC}"
+            node "$SESSION_MANAGER" summary
+        else
+            echo -e "${YELLOW}📝 No active session${NC}"
+        fi
+        
+        echo ""
+        echo -e "${BLUE}Recent backups:${NC}"
+        node "$SESSION_MANAGER" backups | head -5
+        ;;
+        
+    "cleanup")
+        echo -e "${YELLOW}🧹 Cleaning up old session backups...${NC}"
+        
+        BACKUP_DIR="$SCRIPT_DIR/backups"
+        if [[ -d "$BACKUP_DIR" ]]; then
+            # Keep only the 10 most recent backups
+            cd "$BACKUP_DIR"
+            ls -t session-*.json 2>/dev/null | tail -n +11 | xargs -r rm -f
+            
+            REMAINING=$(ls -1 session-*.json 2>/dev/null | wc -l)
+            echo -e "${GREEN}✅ Cleanup complete. $REMAINING backups remaining.${NC}"
+        else
+            echo -e "${YELLOW}No backup directory found${NC}"
+        fi
+        ;;
+        
+    "help"|"--help"|"-h"|"")
+        show_help
+        ;;
+        
+    *)
+        echo -e "${RED}Unknown command: $1${NC}"
+        echo ""
+        show_help
+        exit 1
+        ;;
+esac
