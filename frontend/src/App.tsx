@@ -5,7 +5,7 @@ import CustomerDashboard from './pages/CustomerDashboard';
 import ExpertDashboard from './pages/ExpertDashboard';
 import ServicesOverview from './components/ServicesOverview';
 import ServiceExploration from './components/ServiceExploration';
-import Booking from './components/Booking';
+import Booking from './pages/Booking';
 import ExpertNearLogo from './components/ExpertNearLogo';
 // Temporarily disable auth components to fix import issues
 const LoginForm = () => {
@@ -1407,7 +1407,7 @@ function App() {
   const LandingPage = () => {
     const navigate = useNavigate();
     
-    const handleServiceClick = (categoryId) => {
+    const handleServiceClick = (categoryId: string) => {
       navigate(`/services/${categoryId}`);
     };
     
@@ -2001,6 +2001,7 @@ function App() {
           <Route path="/register/customer" element={<CustomerRegistrationForm />} />
           <Route path="/services" element={<ServicesOverview />} />
           <Route path="/services/:categoryId" element={<ServiceExploration />} />
+          <Route path="/booking" element={<Booking />} />
           <Route path="/booking/:serviceId" element={<Booking />} />
           <Route path="/dashboard/customer" element={<CustomerDashboard />} />
           <Route path="/dashboard/expert" element={<ExpertDashboard />} />

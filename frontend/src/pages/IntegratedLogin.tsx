@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useSimpleAuth } from '../context/SimpleAuthContext';
+import { useAuth } from '../context/AuthContext';
 
 const IntegratedLogin: React.FC = () => {
   const [step, setStep] = useState<'contact' | 'otp'>('contact');
@@ -9,7 +9,7 @@ const IntegratedLogin: React.FC = () => {
   const [otp, setOtp] = useState('');
   const navigate = useNavigate();
   
-  const { sendOTP, login, isLoading, error, clearError } = useSimpleAuth();
+  const { sendOtp, login, isLoading, error, clearError } = useAuth();
 
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,7 +32,7 @@ const IntegratedLogin: React.FC = () => {
     }
 
     try {
-      await sendOTP(contact, contactType === 'email'); 
+      await sendOtp(contact); 
       setStep('otp');
       const method = contactType === 'email' ? 'email' : 'SMS';
       alert(`OTP sent successfully via ${method}! ${contactType === 'phone' ? 'Check console for development OTP.' : 'Check your email.'}`);
@@ -51,7 +51,7 @@ const IntegratedLogin: React.FC = () => {
     }
 
     try {
-      await login(contact, otp, contactType === 'email');
+      await login(contact, otp);
       alert('Login successful!');
       navigate('/dashboard');
     } catch (error: any) {
@@ -61,7 +61,7 @@ const IntegratedLogin: React.FC = () => {
 
   const handleResendOtp = async () => {
     try {
-      await sendOTP(contact, contactType === 'email');
+      await sendOtp(contact);
       const method = contactType === 'email' ? 'email' : 'SMS';
       alert(`OTP resent successfully via ${method}!`);
     } catch (error: any) {

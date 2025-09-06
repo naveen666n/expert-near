@@ -18,6 +18,10 @@ const ServicesOverview: React.FC = () => {
     navigate('/');
   };
 
+  const handleBookService = () => {
+    navigate('/booking');
+  };
+
   // Load service categories from API
   useEffect(() => {
     const loadCategories = async () => {
@@ -124,26 +128,47 @@ const ServicesOverview: React.FC = () => {
           <div className="text-center">
             {/* Navigation Breadcrumb */}
             <div className="mb-5">
-              <button
-                onClick={handleBackToHome}
-                className="d-inline-flex align-items-center gap-2 text-white hover-premium"
-                style={{
-                  opacity: '0.9', 
-                  transition: 'all 0.3s ease',
-                  padding: '0.75rem 1.5rem',
-                  borderRadius: '2rem',
-                  background: 'rgba(255, 255, 255, 0.1)',
-                  backdropFilter: 'blur(10px)',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
-                  fontSize: '0.95rem',
-                  fontWeight: '500'
-                }}
-              >
-                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{transition: 'transform 0.3s ease'}}>
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-                Back to Home
-              </button>
+              <div className="d-flex justify-content-center gap-3 align-items-center flex-wrap">
+                <button
+                  onClick={handleBackToHome}
+                  className="d-inline-flex align-items-center gap-2 text-white hover-premium"
+                  style={{
+                    opacity: '0.9', 
+                    transition: 'all 0.3s ease',
+                    padding: '0.75rem 1.5rem',
+                    borderRadius: '2rem',
+                    background: 'rgba(255, 255, 255, 0.1)',
+                    backdropFilter: 'blur(10px)',
+                    border: '1px solid rgba(255, 255, 255, 0.2)',
+                    fontSize: '0.95rem',
+                    fontWeight: '500'
+                  }}
+                >
+                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{transition: 'transform 0.3s ease'}}>
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                  </svg>
+                  Back to Home
+                </button>
+                
+                <button
+                  onClick={handleBookService}
+                  className="d-inline-flex align-items-center gap-2 text-white hover-premium fw-bold"
+                  style={{
+                    transition: 'all 0.3s ease',
+                    padding: '0.75rem 1.5rem',
+                    borderRadius: '2rem',
+                    background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
+                    border: '1px solid rgba(255, 255, 255, 0.3)',
+                    backdropFilter: 'blur(10px)',
+                    boxShadow: '0 8px 25px rgba(59, 130, 246, 0.3)',
+                    fontSize: '0.95rem',
+                    fontWeight: '600'
+                  }}
+                >
+                  <span>🚀</span>
+                  Quick Book Service
+                </button>
+              </div>
             </div>
 
             {/* Main Hero */}

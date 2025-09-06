@@ -680,7 +680,7 @@ const Registration: React.FC = () => {
   });
   
   const navigate = useNavigate();
-  const { sendOTP, register, isLoading, error, clearError } = useAuth();
+  const { sendOtp, register, isLoading, error, clearError } = useAuth();
 
   const roleOptions = [
     {
@@ -774,7 +774,7 @@ const Registration: React.FC = () => {
     }
 
     try {
-      await sendOTP(contact, contactType === 'email', true); // true for registration
+      await sendOtp(contact); // Send OTP for registration
       setFormData(prev => ({
         ...prev,
         [contactType]: contact
@@ -802,7 +802,7 @@ const Registration: React.FC = () => {
 
   const handleResendOtp = async () => {
     try {
-      await sendOTP(contact, contactType === 'email', true);
+      await sendOtp(contact);
       const method = contactType === 'email' ? 'email' : 'SMS';
       alert(`OTP resent successfully via ${method}!`);
     } catch (error: any) {

@@ -32,6 +32,7 @@ export interface User {
   phone: string;
   email?: string;
   userType: UserType;
+  role: UserType; // Alias for userType for compatibility
   status: UserStatus;
   dateOfBirth?: string;
   gender?: string;

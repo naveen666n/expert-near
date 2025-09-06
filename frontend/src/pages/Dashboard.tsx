@@ -1,10 +1,10 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useSimpleAuth } from '../context/SimpleAuthContext';
+import { useAuth } from '../context/AuthContext';
 
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
-  const { user, logout, isAuthenticated } = useSimpleAuth();
+  const { user, logout, isAuthenticated } = useAuth();
 
   React.useEffect(() => {
     if (!isAuthenticated) {
@@ -108,7 +108,7 @@ const Dashboard: React.FC = () => {
                 <button className="btn btn-secondary">KYC Status</button>
               </>
             )}
-            {(user.role === 'admin' || user.role === 'super_admin') && (
+            {user.role === 'admin' && (
               <>
                 <button className="btn btn-primary">Manage Users</button>
                 <button className="btn btn-secondary">Manage Services</button>
