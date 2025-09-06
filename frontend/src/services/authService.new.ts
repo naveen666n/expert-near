@@ -90,12 +90,32 @@ export interface ResendOTPData {
 }
 
 class NewAuthService {
-  private readonly AUTH_BASE_URL = '/auth';
+  private readonly AUTH_BASE_URL = '/api/v1/auth';
 
   // Register new user (Expert or Customer)
   async register(data: RegistrationData): Promise<AuthResponse> {
     try {
-      const response = await POST<AuthResponse>(`${this.AUTH_BASE_URL}/register`, data);
+      // Determine the correct endpoint based on role
+      const endpoint = data.role === 'expert' ? 'register/expert' : 'register/customer';
+      
+      // Transform data to match backend expectations
+      const backendData = {
+        firstName: data.first_name,
+        lastName: data.last_name,
+        email: data.email,
+        password: data.password,
+        confirmPassword: data.password, // Backend requires this
+        phone: data.mobile,
+        agreeTerms: true, // Backend requires this
+        marketingEmails: false,
+        // Add other required fields based on role
+        ...(data.role === 'expert' && {
+          businessName: data.first_name + ' ' + data.last_name + ' Services',
+          businessType: 'individual'
+        })
+      };
+      
+      const response = await POST<AuthResponse>(`${this.AUTH_BASE_URL}/${endpoint}`, backendData);
       return response;
     } catch (error: any) {
       throw new Error(error.message || 'Registration failed');

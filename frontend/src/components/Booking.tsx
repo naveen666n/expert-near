@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { getServiceById } from '../data/services';
+import { servicesAPI } from '../services/servicesApi';
 
 interface BookingForm {
   serviceDate: string;
@@ -50,14 +50,19 @@ const Booking: React.FC = () => {
     setUser(JSON.parse(userData));
 
     // Load service details
-    if (serviceId) {
-      const serviceData = getServiceById(serviceId);
-      if (serviceData) {
+    const loadService = async () => {
+      if (!serviceId) return;
+      
+      try {
+        const serviceData = await servicesAPI.getServiceById(serviceId);
         setService(serviceData);
-      } else {
+      } catch (error) {
+        console.error('Failed to load service:', error);
         navigate('/services');
       }
-    }
+    };
+
+    loadService();
   }, [serviceId, navigate, location.pathname]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {

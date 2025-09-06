@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useSimpleAuth } from '../context/SimpleAuthContext';
+import { useAuth } from '../context/AuthContext';
 import LocationSelector from '../components/LocationSelector';
 
 type UserRole = 'expert' | 'customer' | 'admin';
@@ -680,7 +680,7 @@ const Registration: React.FC = () => {
   });
   
   const navigate = useNavigate();
-  const { sendOTP, register, isLoading, error, clearError } = useSimpleAuth();
+  const { sendOTP, register, isLoading, error, clearError } = useAuth();
 
   const roleOptions = [
     {

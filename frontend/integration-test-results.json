@@ -1,0 +1,174 @@
+{
+  "testRun": {
+    "timestamp": "2025-09-06T08:42:39.796Z",
+    "totalTests": 13,
+    "passed": 11,
+    "failed": 2,
+    "successRate": 85
+  },
+  "testResults": [
+    {
+      "test": "Backend Health Check",
+      "status": "PASS",
+      "details": {
+        "status": "healthy"
+      },
+      "timestamp": "2025-09-06T08:41:39.292Z"
+    },
+    {
+      "test": "Backend Status Check",
+      "status": "PASS",
+      "details": {
+        "version": "1.0.0",
+        "features": {
+          "authentication": "✅ Available",
+          "database": "💾 In-Memory",
+          "services": "📋 Static Fallback",
+          "experts": "⏳ Coming Soon",
+          "bookings": "⏳ Coming Soon"
+        }
+      },
+      "timestamp": "2025-09-06T08:41:39.300Z"
+    },
+    {
+      "test": "Landing Page Load",
+      "status": "PASS",
+      "details": {
+        "title": "Vite + React + TS",
+        "hasRegisterButtons": true,
+        "hasLoginButtons": true,
+        "hasPremiumDesign": true,
+        "contentLength": 5546,
+        "interactiveElements": 17
+      },
+      "timestamp": "2025-09-06T08:41:44.134Z"
+    },
+    {
+      "test": "Customer Registration Submit",
+      "status": "FAIL",
+      "details": {
+        "hasSuccessMessage": false,
+        "successText": "",
+        "hasErrorMessage": false,
+        "errorText": "",
+        "currentUrl": "http://localhost:3001/register/customer",
+        "pageContent": "\n    Back to Expert NearENCustomer RegistrationCreate your account to find trusted local professionals✓23Security & LocationPasswordMust be at least 8 characters with numbers and symbolsConfirm Passwo"
+      },
+      "timestamp": "2025-09-06T08:41:54.293Z"
+    },
+    {
+      "test": "Customer Login",
+      "status": "FAIL",
+      "details": {
+        "currentUrl": "http://localhost:3001/login",
+        "hasSuccessMessage": false,
+        "hasErrorMessage": false,
+        "isOnDashboard": false,
+        "pageTitle": "Vite + React + TS",
+        "hasUserProfile": false
+      },
+      "timestamp": "2025-09-06T08:42:02.376Z"
+    },
+    {
+      "test": "Services Page Load",
+      "status": "PASS",
+      "details": {
+        "hasServicesContent": true,
+        "hasCategories": false,
+        "hasServiceCards": false,
+        "hasSearchFunctionality": false,
+        "totalElements": 277,
+        "interactiveElements": 7,
+        "hasLoadingIndicators": false
+      },
+      "timestamp": "2025-09-06T08:42:07.964Z"
+    },
+    {
+      "test": "Services API Integration",
+      "status": "PASS",
+      "details": {
+        "statusCode": 200,
+        "dataType": "object"
+      },
+      "timestamp": "2025-09-06T08:42:20.011Z"
+    },
+    {
+      "test": "Categories API Integration",
+      "status": "PASS",
+      "details": {
+        "statusCode": 200,
+        "dataType": "object"
+      },
+      "timestamp": "2025-09-06T08:42:20.028Z"
+    },
+    {
+      "test": "Expert Registration Form",
+      "status": "PASS",
+      "details": {
+        "hasForm": true,
+        "hasBusinessFields": true,
+        "hasMultipleSteps": false,
+        "inputCount": 7,
+        "selectCount": 1
+      },
+      "timestamp": "2025-09-06T08:42:23.562Z"
+    },
+    {
+      "test": "Booking Page Access",
+      "status": "PASS",
+      "details": {
+        "hasBookingPage": true,
+        "hasBookingForm": false,
+        "hasServiceSelection": false,
+        "hasDatePicker": false,
+        "hasPremiumStyling": true,
+        "contentLength": 5546
+      },
+      "timestamp": "2025-09-06T08:42:28.579Z"
+    },
+    {
+      "test": "Responsive Desktop",
+      "status": "PASS",
+      "details": {
+        "viewport": "Desktop",
+        "loadTime": 0,
+        "domElements": 319,
+        "visibleElements": 306,
+        "hasHorizontalScroll": false,
+        "bodyHeight": 4293
+      },
+      "timestamp": "2025-09-06T08:42:35.174Z"
+    },
+    {
+      "test": "Responsive Tablet",
+      "status": "PASS",
+      "details": {
+        "viewport": "Tablet",
+        "loadTime": 0,
+        "domElements": 319,
+        "visibleElements": 307,
+        "hasHorizontalScroll": false,
+        "bodyHeight": 5701
+      },
+      "timestamp": "2025-09-06T08:42:37.340Z"
+    },
+    {
+      "test": "Responsive Mobile",
+      "status": "PASS",
+      "details": {
+        "viewport": "Mobile",
+        "loadTime": 0,
+        "domElements": 319,
+        "visibleElements": 307,
+        "hasHorizontalScroll": false,
+        "bodyHeight": 7510
+      },
+      "timestamp": "2025-09-06T08:42:39.740Z"
+    }
+  ],
+  "issues": [
+    "Customer registration submission failed",
+    "Console Error: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "Customer login failed"
+  ]
+}

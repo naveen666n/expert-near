@@ -1,19 +1,19 @@
-import apiService from './api';
+import { POST, PUT } from './api';
 import { User, LoginRequest, AuthResponse, CreateUserRequest } from '../types';
 
 export class AuthService {
   // Send OTP to phone number
   async sendOtp(phone: string): Promise<{ success: boolean; message: string }> {
-    return apiService.post('/auth/send-otp', { phone });
+    return POST('/auth/send-otp', { phone });
   }
 
   // Verify OTP and login
   async verifyOtp(phone: string, otp: string): Promise<AuthResponse> {
-    const response = await apiService.post<AuthResponse>('/auth/verify-otp', { phone, otp });
+    const response = await POST<AuthResponse>('/auth/verify-otp', { phone, otp });
     
     if (response.token) {
-      apiService.setAuthToken(response.token);
-      localStorage.setItem('refresh_token', response.refreshToken);
+      localStorage.setItem('accessToken', response.token);
+      localStorage.setItem('refreshToken', response.refreshToken);
       localStorage.setItem('user', JSON.stringify(response.user));
     }
     
@@ -22,11 +22,11 @@ export class AuthService {
 
   // Register new user
   async register(userData: CreateUserRequest): Promise<AuthResponse> {
-    const response = await apiService.post<AuthResponse>('/auth/register', userData);
+    const response = await POST<AuthResponse>('/auth/register', userData);
     
     if (response.token) {
-      apiService.setAuthToken(response.token);
-      localStorage.setItem('refresh_token', response.refreshToken);
+      localStorage.setItem('accessToken', response.token);
+      localStorage.setItem('refreshToken', response.refreshToken);
       localStorage.setItem('user', JSON.stringify(response.user));
     }
     
@@ -36,14 +36,14 @@ export class AuthService {
   // Logout
   async logout(): Promise<void> {
     try {
-      await apiService.post('/auth/logout');
+      await POST('/auth/logout');
     } catch (error) {
       // Continue with logout even if API call fails
       console.error('Logout API call failed:', error);
     } finally {
-      apiService.removeAuthToken();
+      localStorage.removeItem('accessToken');
+      localStorage.removeItem('refreshToken');
       localStorage.removeItem('user');
-      localStorage.removeItem('refresh_token');
     }
   }
 
@@ -63,23 +63,23 @@ export class AuthService {
 
   // Check if user is authenticated
   isAuthenticated(): boolean {
-    return apiService.isAuthenticated() && !!this.getCurrentUser();
+    return !!localStorage.getItem('accessToken') && !!this.getCurrentUser();
   }
 
   // Refresh token
   async refreshToken(): Promise<AuthResponse> {
-    const refreshToken = localStorage.getItem('refresh_token');
+    const refreshToken = localStorage.getItem('refreshToken');
     if (!refreshToken) {
       throw new Error('No refresh token available');
     }
 
-    const response = await apiService.post<AuthResponse>('/auth/refresh', {
+    const response = await POST<AuthResponse>('/auth/refresh', {
       refreshToken,
     });
 
     if (response.token) {
-      apiService.setAuthToken(response.token);
-      localStorage.setItem('refresh_token', response.refreshToken);
+      localStorage.setItem('accessToken', response.token);
+      localStorage.setItem('refreshToken', response.refreshToken);
       localStorage.setItem('user', JSON.stringify(response.user));
     }
 
@@ -88,7 +88,7 @@ export class AuthService {
 
   // Update user profile
   async updateProfile(userData: Partial<User>): Promise<User> {
-    const response = await apiService.put<User>('/auth/profile', userData);
+    const response = await PUT<User>('/auth/profile', userData);
     localStorage.setItem('user', JSON.stringify(response));
     return response;
   }

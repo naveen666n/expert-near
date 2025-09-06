@@ -1,14 +1,14 @@
-import apiService from './api';
+import { GET } from './api';
 import { State, District, Mandal, Village } from '../types';
 
 export class GeographyService {
   // States
   async getStates(): Promise<State[]> {
-    return apiService.get<State[]>('/geography/states');
+    return GET<State[]>('/geography/states');
   }
 
   async getState(id: string): Promise<State> {
-    return apiService.get<State>(`/geography/states/${id}`);
+    return GET<State>(`/geography/states/${id}`);
   }
 
   // Districts
@@ -16,15 +16,15 @@ export class GeographyService {
     const endpoint = stateId 
       ? `/geography/districts?stateId=${stateId}` 
       : '/geography/districts';
-    return apiService.get<District[]>(endpoint);
+    return GET<District[]>(endpoint);
   }
 
   async getDistrict(id: string): Promise<District> {
-    return apiService.get<District>(`/geography/districts/${id}`);
+    return GET<District>(`/geography/districts/${id}`);
   }
 
   async getDistrictsByState(stateId: string): Promise<District[]> {
-    return apiService.get<District[]>(`/geography/states/${stateId}/districts`);
+    return GET<District[]>(`/geography/states/${stateId}/districts`);
   }
 
   // Mandals
@@ -32,15 +32,15 @@ export class GeographyService {
     const endpoint = districtId 
       ? `/geography/mandals?districtId=${districtId}` 
       : '/geography/mandals';
-    return apiService.get<Mandal[]>(endpoint);
+    return GET<Mandal[]>(endpoint);
   }
 
   async getMandal(id: string): Promise<Mandal> {
-    return apiService.get<Mandal>(`/geography/mandals/${id}`);
+    return GET<Mandal>(`/geography/mandals/${id}`);
   }
 
   async getMandalsByDistrict(districtId: string): Promise<Mandal[]> {
-    return apiService.get<Mandal[]>(`/geography/districts/${districtId}/mandals`);
+    return GET<Mandal[]>(`/geography/districts/${districtId}/mandals`);
   }
 
   // Villages
@@ -48,15 +48,15 @@ export class GeographyService {
     const endpoint = mandalId 
       ? `/geography/villages?mandalId=${mandalId}` 
       : '/geography/villages';
-    return apiService.get<Village[]>(endpoint);
+    return GET<Village[]>(endpoint);
   }
 
   async getVillage(id: string): Promise<Village> {
-    return apiService.get<Village>(`/geography/villages/${id}`);
+    return GET<Village>(`/geography/villages/${id}`);
   }
 
   async getVillagesByMandal(mandalId: string): Promise<Village[]> {
-    return apiService.get<Village[]>(`/geography/mandals/${mandalId}/villages`);
+    return GET<Village[]>(`/geography/mandals/${mandalId}/villages`);
   }
 
   // Search locations
@@ -70,7 +70,7 @@ export class GeographyService {
     params.append('q', query);
     if (type) params.append('type', type);
     
-    return apiService.get<{
+    return GET<{
       states: State[];
       districts: District[];
       mandals: Mandal[];

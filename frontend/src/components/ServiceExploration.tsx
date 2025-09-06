@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { serviceCategories, getServicesByCategory } from '../data/services';
+import { servicesAPI } from '../services/servicesApi';
 
 interface Service {
   id: string;
@@ -9,16 +9,17 @@ interface Service {
   price: string;
   rating: number;
   features: string[];
-  image: string;
+  image?: string;
 }
 
 interface Category {
   id: string;
+  slug: string;
   title: string;
   description: string;
   icon: string;
   color: string;
-  services: Service[];
+  serviceCount?: number;
 }
 
 const ServiceExploration: React.FC = () => {
@@ -27,19 +28,45 @@ const ServiceExploration: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
   const [services, setServices] = useState<Service[]>([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     // Check authentication status
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem('accessToken');
     const user = localStorage.getItem('user');
     setIsLoggedIn(!!token && !!user);
 
     // Load category and services
-    if (categoryId && serviceCategories[categoryId]) {
-      const category = serviceCategories[categoryId];
-      setSelectedCategory(category);
-      setServices(getServicesByCategory(categoryId));
-    }
+    const loadCategoryAndServices = async () => {
+      if (!categoryId) return;
+      
+      setLoading(true);
+      setError(null);
+      
+      try {
+        // Get all categories first to find the selected one
+        const categories = await servicesAPI.getServiceCategories();
+        const category = categories.find(cat => cat.id === categoryId || cat.slug === categoryId);
+        
+        if (category) {
+          setSelectedCategory(category);
+          
+          // Get services for this category
+          const servicesResponse = await servicesAPI.getServices({ category: categoryId });
+          setServices(servicesResponse.services || []);
+        } else {
+          setError('Category not found');
+        }
+      } catch (err) {
+        console.error('Failed to load category and services:', err);
+        setError('Failed to load services. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadCategoryAndServices();
   }, [categoryId]);
 
   const handleBookService = (serviceId: string) => {
@@ -67,13 +94,59 @@ const ServiceExploration: React.FC = () => {
     navigate('/services');
   };
 
-  if (!selectedCategory) {
+  if (loading) {
     return (
-      <div style={{ minHeight: '100vh', padding: '20px', textAlign: 'center' }}>
-        <h1>Service Category Not Found</h1>
-        <button onClick={handleExploreAll} className="btn btn-primary">
-          Explore All Services
-        </button>
+      <div style={{ 
+        minHeight: '100vh', 
+        padding: '20px', 
+        textAlign: 'center',
+        background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: 'white'
+      }}>
+        <div>
+          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>⏳</div>
+          <h2>Loading Services...</h2>
+          <p>Please wait while we fetch the latest services for you.</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !selectedCategory) {
+    return (
+      <div style={{ 
+        minHeight: '100vh', 
+        padding: '20px', 
+        textAlign: 'center',
+        background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: 'white'
+      }}>
+        <div>
+          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>❌</div>
+          <h1>{error || 'Service Category Not Found'}</h1>
+          <p style={{ marginBottom: '2rem' }}>We couldn't find the requested service category.</p>
+          <button 
+            onClick={handleExploreAll}
+            style={{
+              background: 'linear-gradient(45deg, #3b82f6, #8b5cf6)',
+              color: 'white',
+              padding: '1rem 2rem',
+              borderRadius: '0.75rem',
+              border: 'none',
+              fontWeight: 'bold',
+              cursor: 'pointer',
+              fontSize: '1rem'
+            }}
+          >
+            🔍 Explore All Services
+          </button>
+        </div>
       </div>
     );
   }

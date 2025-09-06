@@ -12,7 +12,8 @@ export interface ServiceCategory {
   description: string;
   icon: string;
   color: string;
-  services: Service[];
+  serviceCount?: number;
+  services?: Service[];
 }
 
 export interface Service {
@@ -42,8 +43,19 @@ class ServicesAPI {
    */
   async getServiceCategories(): Promise<ServiceCategory[]> {
     try {
-      const response = await GET<ApiResponse<ServiceCategory[]>>(`${this.basePath}/categories`);
-      return response.data;
+      const response = await GET<{
+        success: boolean;
+        data: ServiceCategory[];
+        message?: string;
+      }>(`${this.basePath}/categories`);
+      
+      // If API returns empty data, provide fallback
+      if (response.data && Array.isArray(response.data) && response.data.length === 0) {
+        console.log('API returned empty categories, using fallback data');
+        return this.getFallbackCategories();
+      }
+      
+      return response.data || [];
     } catch (error) {
       console.error('Failed to fetch service categories:', error);
       // Fallback to static data if API fails
@@ -158,12 +170,16 @@ class ServicesAPI {
         }
       });
 
-      const response = await GET<ApiResponse<{
-        services: Service[];
+      const response = await GET<{
+        success: boolean;
+        data: Service[];
         pagination: any;
-        filters: any;
-      }>>(`${this.basePath}/services?${queryParams.toString()}`);
-      return response.data;
+      }>(`${this.basePath}/services?${queryParams.toString()}`);
+      return {
+        services: response.data,
+        pagination: response.pagination,
+        filters: {} // Not implemented yet
+      };
     } catch (error) {
       console.error('Failed to fetch services:', error);
       throw error;
@@ -175,7 +191,10 @@ class ServicesAPI {
    */
   async getFeaturedServices(): Promise<Service[]> {
     try {
-      const response = await GET<ApiResponse<Service[]>>(`${this.basePath}/services/featured`);
+      const response = await GET<{
+        success: boolean;
+        data: Service[];
+      }>(`${this.basePath}/services/featured`);
       return response.data;
     } catch (error) {
       console.error('Failed to fetch featured services:', error);

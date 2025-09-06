@@ -199,7 +199,7 @@ const ServicesOverview: React.FC = () => {
             padding: '0 1rem'
           }}
         >
-          {Object.values(serviceCategories).map((category) => (
+          {serviceCategories.map((category) => (
             <div
               key={category.id}
               className="position-relative"
@@ -297,42 +297,21 @@ const ServicesOverview: React.FC = () => {
 
                 {/* Services Preview Grid */}
                 <div className="mb-4">
-                  <h4 className="fw-bold text-white mb-3" style={{fontSize: '1.1rem', opacity: '0.9'}}>Featured Services</h4>
-                  <div className="row g-2">
-                    {category.services.slice(0, 6).map((service, index) => (
-                      <div key={index} className="col-6">
-                        <div className="d-flex align-items-center gap-2 p-2 rounded-3" style={{
-                          background: hoveredCategory === category.id ? 'rgba(255, 255, 255, 0.1)' : 'transparent',
-                          transition: 'all 0.3s ease'
-                        }}>
-                          <div className="rounded-circle" style={{
-                            width: '10px', 
-                            height: '10px', 
-                            background: getServiceCategoryGradient(category.id),
-                            flexShrink: 0,
-                            boxShadow: '0 0 10px rgba(59, 130, 246, 0.5)'
-                          }}></div>
-                          <span className="text-white small fw-medium" style={{
-                            fontSize: '0.9rem',
-                            opacity: '0.9'
-                          }}>{service.name}</span>
-                        </div>
-                      </div>
-                    ))}
+                  <h4 className="fw-bold text-white mb-3" style={{fontSize: '1.1rem', opacity: '0.9'}}>Services Available</h4>
+                  <div className="d-flex align-items-center gap-2 p-3 rounded-3" style={{
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    border: '1px dashed rgba(255, 255, 255, 0.2)'
+                  }}>
+                    <div className="bg-white rounded-circle" style={{
+                      width: '12px', 
+                      height: '12px', 
+                      flexShrink: 0,
+                      opacity: 0.6
+                    }}></div>
+                    <span className="text-white small fw-medium" style={{opacity: '0.8'}}>
+                      {category.serviceCount || 0} premium services available
+                    </span>
                   </div>
-                  {category.services.length > 6 && (
-                    <div className="d-flex align-items-center gap-2 mt-3 p-2">
-                      <div className="bg-white rounded-circle" style={{
-                        width: '8px', 
-                        height: '8px', 
-                        flexShrink: 0, 
-                        opacity: 0.4
-                      }}></div>
-                      <span className="text-white small fw-medium" style={{opacity: '0.7'}}>
-                        +{category.services.length - 6} more premium services
-                      </span>
-                    </div>
-                  )}
                 </div>
 
                 {/* Action Button */}
@@ -368,7 +347,7 @@ const ServicesOverview: React.FC = () => {
                   borderColor: 'rgba(255, 255, 255, 0.15)'
                 }}>
                   <div className="text-center">
-                    <div className="fw-bold text-white mb-1" style={{fontSize: '1.1rem'}}>{category.services.length}</div>
+                    <div className="fw-bold text-white mb-1" style={{fontSize: '1.1rem'}}>{category.services?.length || 0}</div>
                     <div className="text-white small" style={{opacity: '0.7', fontSize: '0.8rem'}}>Services</div>
                   </div>
                   <div className="text-center">
@@ -377,7 +356,9 @@ const ServicesOverview: React.FC = () => {
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                       </svg>
                       <span className="small fw-bold text-white">
-                        {(category.services.reduce((acc, service) => acc + service.rating, 0) / category.services.length).toFixed(1)}
+                        {category.services && category.services.length > 0 
+                          ? (category.services.reduce((acc, service) => acc + (service.rating || 0), 0) / category.services.length).toFixed(1)
+                          : '0.0'}
                       </span>
                     </div>
                     <div className="text-white small" style={{opacity: '0.7', fontSize: '0.8rem'}}>Rating</div>
@@ -456,7 +437,7 @@ const ServicesOverview: React.FC = () => {
                   WebkitTextFillColor: 'transparent',
                   textShadow: '0 0 30px rgba(59, 130, 246, 0.5)'
                 }}>
-                  {Object.values(serviceCategories).reduce((acc, cat) => acc + cat.services.length, 0)}+
+                  {serviceCategories.reduce((acc, cat) => acc + (cat.serviceCount || 0), 0)}+
                 </div>
                 <div className="text-white fw-medium" style={{opacity: '0.9', letterSpacing: '0.5px', fontSize: '0.95rem'}}>Total Services</div>
               </div>

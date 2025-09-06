@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import newAuthService from '../../services/authService.new';
 
 interface CustomerAuthProps {
-  onSuccess: () => void;
+  onSuccess?: () => void;
 }
 
 interface FormData {
@@ -97,7 +97,7 @@ const CustomerAuth: React.FC<CustomerAuthProps> = ({ onSuccess }) => {
       });
 
       setSuccess('Login successful!');
-      onSuccess();
+      onSuccess?.();
     } catch (error: any) {
       setError(error.message || 'Login failed');
     } finally {
@@ -135,7 +135,7 @@ const CustomerAuth: React.FC<CustomerAuthProps> = ({ onSuccess }) => {
       });
 
       setSuccess('Registration successful!');
-      onSuccess();
+      onSuccess?.();
     } catch (error: any) {
       setError(error.message || 'Registration failed');
     } finally {
